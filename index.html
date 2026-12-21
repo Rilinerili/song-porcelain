@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fffaf2">
+<meta name="description" content="点一点彩色粒子组成的瓷器，探索哥窑、定窑、汝窑、钧窑和官窑的颜色与花纹。">
+<title>宋瓷雅韵 · 儿童馆</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css?v=7">
+<script src="./kilns.js?v=7" defer></script>
+<script src="./photos.js?v=7" defer></script>
+<script src="./museum.js?v=7" defer></script>
+</head>
+<body>
+<canvas id="cosmos" aria-hidden="true"></canvas>
+<header class="masthead">
+  <div class="frame masthead-inner">
+    <a class="wordmark" href="#top"><span aria-hidden="true">瓷</span>宋瓷雅韵 · 儿童馆</a>
+    <nav aria-label="页面导览">
+      <a href="#gallery">看瓷器</a>
+      <a href="#origin">找线索</a>
+      <a href="#atlas">学工艺</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
+  <div class="frame kiln-nav" role="group" aria-label="选择名窑"></div>
+  <section class="frame opening" aria-labelledby="title">
+    <div class="intro">
+      <p class="eyebrow">宋代五大名窑</p>
+      <h1 id="title" aria-live="polite">瓷器上的<span>小秘密</span></h1>
+      <p class="intro-body">看，瓷器身上有一张细细的网！在哥窑瓷器上，粗的深色纹叫「铁线」，细的金褐色纹叫「金丝」。你能分清它们吗？</p>
+      <div class="actions">
+        <a class="explore" href="#gallery">去看七件瓷器</a>
+        <button id="poster-open" type="button"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h4"/></svg><span>看完整展板</span></button>
+      </div>
+    </div>
+    <figure class="lens-art" aria-label="放大观察哥窑纹理，深色粗纹是铁线，金褐色细纹是金丝。">
+      <div class="lens-handle"></div><canvas id="lens-texture" width="480" height="480" aria-hidden="true"></canvas>
+      <span class="lens-key iron"><i></i>铁线</span><span class="lens-key silk"><i></i>金丝</span>
+    </figure>
+  </section>
+
+
+  <section id="gallery" class="gallery" aria-labelledby="gallery-title">
+    <div class="frame section-top">
+      <h2 id="gallery-title">点一点，看瓷器</h2>
+      <button id="motion" class="motion" type="button" aria-pressed="false" hidden>
+        <span class="motion-icon" aria-hidden="true"></span><span class="motion-label">暂停粒子</span>
+      </button>
+    </div>
+    <p class="frame gallery-hint">左右滑动浏览，点开看实物照片</p>
+    <div class="gallery-scroll" tabindex="0" aria-label="七件典型器物，可横向浏览">
+      <div class="gallery-track">
+        <canvas id="particles" aria-hidden="true"></canvas>
+        <div class="objects frame" id="objects"></div>
+      </div>
+    </div>
+    <div class="frame chronology" aria-label="哥窑历史脉络">
+    </div>
+  </section>
+
+  <section id="origin" class="frame overview" aria-label="寻找哥窑的线索">
+    <article class="overview-panel location">
+      <h2>它们在哪里烧成？</h2>
+      <canvas id="map" width="416" height="226" role="img" aria-label="浙江研究线索示意图，标出杭州和龙泉"></canvas>
+      <p>地图上的两个点是杭州和龙泉。研究者还在寻找线索，想弄清传下来的哥窑瓷器究竟在哪里烧成。</p>
+    </article>
+    <article class="overview-panel origins">
+      <h2>我们有哪些线索？</h2>
+      <table>
+        <thead><tr><th scope="col">线索</th><th scope="col">传世哥窑</th><th scope="col">龙泉哥窑</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">材料</th><td>传世器物</td><td>龙泉窑址</td></tr>
+          <tr><th scope="row">依据</th><td>馆藏与著录</td><td>文献与考古</td></tr>
+          <tr><th scope="row">看点</th><td>金丝铁线</td><td>黑胎青瓷</td></tr>
+        </tbody>
+      </table>
+      <p>一代代传下来的瓷器、地下挖出的窑址，都能告诉我们一些事情。它们之间有什么关系？这还是个谜。</p>
+    </article>
+    <article class="overview-panel comparison">
+      <h2>哪一只是哥窑？</h2>
+      <div class="comparison-art">
+        <figure><canvas data-pot="official" aria-hidden="true"></canvas><figcaption>官窑</figcaption></figure>
+        <figure><canvas data-pot="stone" aria-hidden="true"></canvas><figcaption>哥窑</figcaption></figure>
+      </div>
+      <p>右边是哥窑。可以从纹路找线索。哥窑上常能找到一粗一细的两种线，官窑厚厚的釉面上常见大片冰裂纹。</p>
+    </article>
+  </section>
+
+  <section id="atlas" class="frame atlas" aria-label="工艺图谱">
+    <article class="atlas-panel">
+      <h2>纹路怎么来的？</h2>
+      <div class="texture-grid" id="textures" aria-hidden="true"></div>
+      <p>瓷器凉下来时，里面的胎和外面的釉收缩得不一样快，釉面就可能出现细小的裂纹。这叫「开片」。</p>
+    </article>
+    <article class="atlas-panel">
+      <h2>釉是什么颜色？</h2>
+      <div class="swatches" aria-label="釉色示意">
+      </div>
+      <p>釉是瓷器外面的一层“外衣”。有的像米粒一样淡黄，有的带一点青绿。</p>
+    </article>
+    <article class="atlas-panel">
+      <h2>泥怎样变成瓷？</h2>
+      <ol class="process" id="process"></ol>
+      <p>先把泥做出形状，修好，再涂上釉，放进窑里烧。等它慢慢凉下来，就能看看釉面长什么样。</p>
+    </article>
+    <article class="atlas-panel">
+      <h2>看形状，猜用途</h2>
+      <div class="shape-index" id="shape-index" aria-label="按器型查看器物"></div>
+      <p>杯子用来喝东西，炉子可以焚香。点一点上面的形状，看看它的口、肚子和脚。</p>
+    </article>
+    <article class="atlas-panel">
+      <h2>穿过了哪些朝代？</h2>
+      <ol class="history">
+      </ol>
+    </article>
+  </section>
+</main>
+<footer class="frame site-footer">
+  <span>粒子器物用了想象中的糖果色。「釉是什么颜色？」里可以对照传统釉色。</span>
+  <span class="sources">资料参考 · 故宫博物院 <a href="https://www.dpm.org.cn/show/246117.html" target="_blank" rel="noopener">金丝铁线</a> <a href="https://www.dpm.org.cn/lemmas/242620.html" target="_blank" rel="noopener">宋代官窑</a></span>
+</footer>
+<dialog id="artifact" aria-labelledby="artifact-title">
+  <div class="dialog-card">
+    <button class="close-dialog" type="button" aria-label="关闭器物详情">×</button>
+    <figure class="photo-pane">
+      <div class="photo-stage" aria-live="polite">
+        <img id="artifact-photo" alt="">
+        <span class="load-note" role="status"></span>
+      </div>
+      <figcaption id="views" role="group" aria-label="照片角度"></figcaption>
+    </figure>
+    <div class="dialog-copy">
+      <p class="eyebrow" id="artifact-glaze"></p>
+      <h2 id="artifact-title"></h2>
+      <p id="artifact-desc"></p>
+      <div class="credit">
+        <p id="photo-name"></p>
+        <div id="photo-source"></div>
+      </div>
+      <div class="stepper">
+        <button type="button" id="prev-pot" aria-label="上一件">←</button>
+        <span id="position" aria-live="polite"></span>
+        <button type="button" id="next-pot" aria-label="下一件">→</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+<dialog id="poster" aria-labelledby="poster-name">
+  <div class="poster-bar">
+    <strong id="poster-name"></strong>
+    <button type="button" id="zoom">放大</button>
+    <button type="button" class="close-dialog" aria-label="关闭展板">×</button>
+  </div>
+  <div class="paper-scroll" tabindex="0"><img alt=""></div>
+</dialog>
+</body>
+</html>

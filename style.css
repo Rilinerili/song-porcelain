@@ -364,3 +364,149 @@ body:has(dialog[open]) {overflow:hidden}
   .credit {margin:.72rem 0 .8rem;padding-top:.52rem}
   #views button {padding:.32rem .8rem;min-height:36px}
 }
+
+/* Storybook and treasure hunt */
+@font-face{font-family:Happy;src:url("./fonts/happy.woff2") format("woff2");font-display:swap}
+:root{--ink:#493334;--muted:#664e49;--paper:#fffaf0;--play:Happy,var(--display)}
+body{background:var(--paper)}
+.shelf{background:#fffdf5}
+.shelf .frame,.shelf nav,.brand,.toy,.go,.tools{display:flex;align-items:center}
+.shelf .frame{height:clamp(68px,5.4vw,90px);justify-content:space-between}
+.brand,.shelf nav,.toy{font:normal clamp(18px,1.55vw,24px) var(--play)}
+.brand{font-size:clamp(24px,2vw,34px);gap:.3em}
+.brand svg{width:1.72em}
+.brand small{font-size:.56em;color:#ab3f21;background:#ffe3bf;padding:.29em .46em;border-radius:.55em;transform:rotate(-5deg)}
+.shelf nav{gap:3vw}
+.shelf nav a{position:relative}
+.shelf nav a:hover:after{content:"";position:absolute;bottom:-6px;height:5px;border-radius:50%;background:#ffb337;left:1px;right:1px}
+.toy{justify-content:center;cursor:pointer;gap:.38em;border:2px solid #62382d;border-radius:2em;box-shadow:0 4px #62382d;padding:0 1.12em;height:2.4em;background:#ffdc5f;transition:transform .2s,box-shadow .2s}
+.toy:hover,.badges button:hover{transform:translateY(-3px) rotate(-2deg)}
+.toy:active{transform:translateY(3px);box-shadow:0 1px #62382d}
+.toy svg{width:1.16em}
+#album{font-size:clamp(17px,1.37vw,22px);box-shadow:0 3px #62382d;padding:0 .82em}
+#tally{font:800 .83em var(--display)}
+.storybook{position:relative;height:clamp(335px,28.5vw,495px);overflow:hidden}
+.world,.guide{position:absolute}
+.world{inset:0;width:100%;height:100%}
+.scene{position:relative;height:100%;display:flex;align-items:center}
+.guide{right:1%;width:49%;height:94%;bottom:2%;border:none;background:none;padding:0;cursor:pointer}
+.rabbit{height:100%;width:100%;overflow:visible}
+.speech{position:absolute;top:9%;right:-4%;background:white;border-radius:24px 24px 24px 2px;border:2px solid #673d32;padding:.7em 1em;max-width:43%;font-weight:bold;box-shadow:0 3px #673d32}
+.invitation{margin:-2% 0 0 4%;position:relative;z-index:1}
+#title{font:normal clamp(63px,7.35vw,126px)/1.12 var(--play);letter-spacing:.02em;margin:0 0 .14em -.05em;filter:drop-shadow(0 .055em #79462c40)}
+#title span{color:#fa673e;-webkit-text-stroke:.125em #fffef2;paint-order:stroke fill;transform:rotate(-8deg)}
+#title span:after{display:none}
+#title span:nth-child(2){color:#009f87;transform:rotate(6deg) translateY(-.075em)}
+#title span:nth-child(3){color:#ffaf12;transform:rotate(-5deg) translateY(.03em)}
+#title span:nth-child(4){color:#eb5587;transform:rotate(5deg) translateY(-.07em)}
+#title span:nth-child(5){color:#4784e7;transform:rotate(9deg)}
+.invitation p{font:normal clamp(17px,1.7vw,31px)/1.5 var(--play);color:#453336;letter-spacing:.01em}
+.go{gap:1.1em;margin-top:clamp(18px,1.7vw,31px)}
+.go .toy{font-size:clamp(20px,1.75vw,30px)}
+.seek,.seek:hover{background:#ff7541;color:#fff;text-shadow:0 2px #c14420}
+.stroll{background:#fffdf0}
+.stroll svg{width:.91em}
+@keyframes hello{0%,60%,100%{transform:rotate(0)}70%,90%{transform:rotate(-12deg)}80%{transform:rotate(9deg)}}
+@keyframes look{50%{transform:rotate(-4deg) translateY(3px)}}
+@keyframes wink{0%,42%,47%,100%{transform:scaleY(1)}44%,45%{transform:scaleY(.07)}}
+@keyframes sparkle{50%{opacity:.4;transform:scale(.86)}}
+@media(prefers-reduced-motion:no-preference){
+  .waver{animation:hello 3.3s ease-in-out infinite;transform-origin:400px 236px}
+  .peek{animation:look 4s ease-in-out infinite;transform-origin:300px 217px}
+  .blink,.twinkle{transform-origin:center;transform-box:fill-box;animation:wink 4.5s infinite}
+  .twinkle{animation:sparkle 2s infinite}
+  .guide:hover .waver{animation-duration:1.2s}
+}
+#gallery{margin-top:max(-1.6vw,-28px)}
+.kiln-nav{padding:0;gap:1.55vw}
+.kiln-nav button,.kiln-nav button[aria-pressed=true]{font:normal clamp(23px,2.18vw,38px) var(--play);letter-spacing:.06em;gap:.4em;min-height:clamp(66px,5.5vw,92px);border:2px solid color-mix(in srgb,var(--color) 81%,var(--deep));border-radius:1em;background:var(--tint);color:var(--deep);box-shadow:0 5px color-mix(in srgb,var(--color) 80%,var(--deep)),inset 0 3px #fff9}
+.kiln-nav button[aria-pressed=true]{border:3px solid #603b34;box-shadow:0 5px #603b34,inset 0 3px #fff8;background:var(--color);color:#492e29;transform:translateY(-4px) rotate(-2deg)}
+.kiln-nav button[aria-pressed=true]:before{content:"";position:absolute;bottom:-16px;width:19px;height:19px;transform:rotate(45deg);border:solid #603b34;border-width:0 3px 3px 0;background:var(--color);border-radius:0 0 5px 0}
+.kiln-nav svg{height:1.83em;width:1.83em;filter:drop-shadow(1px 2px white) drop-shadow(-1px -1px white)}
+.kiln-nav button.won:after{position:absolute;content:"★";color:#ffb825;font:normal 25px sans-serif;right:4px;top:-12px;background:white;border-radius:50%;width:30px;height:30px}
+.kiln-nav button:hover svg{transform:rotate(10deg)}
+.section-top{padding-top:clamp(32px,2.85vw,54px);gap:18px;justify-content:flex-start}
+h2{font:normal clamp(21px,1.64vw,30px) var(--play)}
+.section-top h2{font-size:clamp(27px,2.27vw,42px);position:relative}
+.section-top h2:before{content:"";background:var(--pale);position:absolute;inset:66% -3% -5%;border-radius:45%;z-index:-1;transform:rotate(-2deg)}
+.touch{font-size:clamp(14px,1.1vw,20px);color:var(--muted)}
+.tools{margin-left:auto;pointer-events:auto;gap:10px}
+.tools button{min-height:40px;font:bold 14px var(--sans);display:inline-flex;align-items:center;gap:.5em;cursor:pointer;border:1.6px solid #e5d2be;border-radius:20px;padding:0 1em;background:#fffef9}
+.tools button:hover{background:var(--pale)}
+.pot-title{font:normal clamp(17px,1.45vw,25px) var(--play)}
+.chronology{margin-bottom:2rem}
+.detective{display:flex;align-items:center;justify-content:center;gap:4%;background:color-mix(in srgb,var(--pale) 73%,white);border-radius:36px;padding:1.3em 5%;margin-bottom:2rem;box-shadow:0 6px var(--pale)}
+.detective h2{font-size:clamp(26px,2.3vw,38px)}
+.detective .lens-art{margin:0}
+.detective .toy{margin-top:1em;font-size:20px}
+.overview-panel,.atlas-panel{border-radius:26px;box-shadow:0 5px #67462d15}
+#artifact,#adventure{border-radius:32px;box-shadow:0 8px #4a2b25;border:3px solid #5b3d31}
+#adventure{width:min(660px,94vw);text-align:center;padding:34px 30px;max-height:90dvh;background:linear-gradient(var(--pale),#fffdf3 50%)}
+#mission{font-size:clamp(25px,2.5vw,36px);outline:none;margin:16px 0}
+.tag{font:normal 20px var(--play);color:var(--accent)}
+.options,.badges{display:flex;justify-content:center;gap:12px;margin-top:25px}
+.options button,.badges button{width:100%;min-width:0;padding:0;cursor:pointer;background:none;border:none;position:relative;transition:transform .2s;font:normal 22px var(--play)}
+.options img,.badges svg{display:block;background:white;border:3px solid #805845;box-shadow:0 4px #805845;border-radius:22px;width:100%;aspect-ratio:1;object-fit:contain}
+.options img{background:#fff}
+.options button:hover img{border-color:var(--bright)}
+.options b{display:inline-block;background:#fff9da;padding:.25em .49em;border-radius:50%;margin-top:-.7em;border:2px solid #653b2f;font:bold 18px sans-serif}
+.tried img{opacity:.46}
+.tip{margin:1.3em auto .5em;font-weight:600;line-height:1.7;max-width:24em}
+.prize{width:130px;margin:0 auto 20px;position:relative}
+.prize:after,.prize:before{position:absolute;content:"✦";color:#ffa924;font-size:54px;left:-35px;bottom:12px}
+.prize:after{right:-35px;left:auto;top:4px}
+#continue{margin:1em auto 0}
+.badges svg{border-radius:50%;padding:10%;border:2px dashed #a99888;margin:0 auto 14px;box-shadow:none}
+.badges button:not(.collected) svg{filter:grayscale(1);opacity:.42}
+.badges .collected svg{background:var(--tint);border:3px solid #8e5937;box-shadow:0 4px #8e5937}
+.badges small{font:normal 13px/1.6 var(--sans);display:block}
+@media(max-width:1050px){
+  .guide{right:0}
+  .invitation{margin-left:1.5%}
+  .touch{display:none}
+  .gallery-hint{display:block}
+  .pot-title{font-size:15px;padding-inline:6px}
+}
+@media(max-width:760px){
+  .shelf nav{display:none}
+  .shelf .frame{height:59px}
+  .brand{font-size:21px;gap:.17em}
+  #album{font-size:15px;height:35px;padding:0 .6em}
+  .storybook{height:clamp(400px,93vw,486px)}
+  .scene{align-items:flex-start;justify-content:center}
+  .invitation{margin:23px 0 0;text-align:center}
+  #title{font-size:clamp(46px,13.6vw,76px);margin-bottom:10px}
+  .invitation p{font-size:clamp(14px,4.35vw,21px)}
+  .go{justify-content:center;gap:.8em;margin-top:14px}
+  .go .toy{font-size:18px;height:42px;padding-inline:.85em}
+  .world{width:180%;left:-40%}
+  .guide{height:52%;bottom:1%;width:100%;right:0}
+  .speech{top:0;font-size:14px}
+  #gallery{margin-top:-6px}
+  .kiln-nav{gap:1.7vw}
+  .kiln-nav button,.kiln-nav button[aria-pressed=true]{min-height:73px;flex-direction:column;gap:.22em;font-size:clamp(16px,4.7vw,22px);padding:5px 0 8px;border-radius:16px;letter-spacing:0}
+  .kiln-nav button[aria-pressed=true]:before{height:11px;width:11px;bottom:-10px}
+  .kiln-nav button.won:after{right:-4px;width:21px;height:21px;font-size:18px}
+  .section-top{gap:5px;padding-top:26px}
+  .section-top h2{font-size:clamp(18px,5.15vw,27px)}
+  .tools{gap:4px}
+  .tools button{font-size:12px;padding:0 8px;min-height:36px}
+  .tools button svg{display:none}
+  .motion-label{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .tools .motion{width:36px;justify-content:center}
+  .gallery-hint{font-size:13px;padding-top:.25rem}
+  .pot-title{font-size:17px}
+  .detective{flex-direction:column;padding:1.1em 6% 1.6em;gap:1em}
+  .detective .lens-art{max-width:355px}
+  .detective .toy{font-size:18px}
+  #adventure{padding:29px 14px}
+  .options,.badges{gap:6px}
+  .options img{border-width:2px;border-radius:15px}
+  .badges button{font-size:17px}
+  .badges small{font-size:12px}
+  .tip{font-size:15px}
+  #mission{font-size:23px}
+}
+@media(max-width:370px){.brand small{display:none}.go .toy{font-size:16px}.tools button{padding:0 5px}.invitation{margin-top:31px}}
+@media(max-width:760px){.tools #poster-open{min-height:36px;font-size:12px;padding:0 9px}}
+@media(max-width:345px){.tools #poster-open{padding:0 6px}.section-top h2{font-size:17px}}

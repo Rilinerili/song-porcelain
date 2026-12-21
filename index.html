@@ -7,50 +7,161 @@
 <meta name="description" content="点一点彩色粒子组成的瓷器，探索哥窑、定窑、汝窑、钧窑和官窑的颜色与花纹。">
 <title>宋瓷雅韵 · 儿童馆</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="./style.css?v=7">
-<script src="./kilns.js?v=7" defer></script>
-<script src="./photos.js?v=7" defer></script>
-<script src="./museum.js?v=7" defer></script>
+<link rel="stylesheet" href="./style.css?v=8">
+<script src="./kilns.js?v=8" defer></script>
+<script src="./photos.js?v=8" defer></script>
+<script src="./museum.js?v=8" defer></script>
+<script src="./play.js?v=8" defer></script>
 </head>
 <body>
 <canvas id="cosmos" aria-hidden="true"></canvas>
-<header class="masthead">
-  <div class="frame masthead-inner">
-    <a class="wordmark" href="#top"><span aria-hidden="true">瓷</span>宋瓷雅韵 · 儿童馆</a>
+<header class="shelf">
+  <div class="frame">
+    <a class="brand" href="#top"><svg aria-hidden="true" viewBox="0 0 66 67" fill="#fff9ec" stroke="#603b34" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M15 27C-5 -6 23 -6 29 22H35C40 -9 67 0 50 27C71 43 57 62 33 62S-6 44 15 27Z"/><path d="M16 12l5 9M47 12l-4 9" stroke="#ffaba8" stroke-width="5"/><path d="M21 39v2m23-2v2M28 46q2 5 5 1q4 4 5-1"/><path d="M13 45h4m31 0h4" stroke-width="5" stroke="#ffaaa1"/><path fill="#ffbd33" stroke-width="2" d="M52 18q4-9 7-1 10-1 4 6 3 9-6 6-7 8-8-1-11-4-2-8Z"/></svg>宋瓷雅韵<small>儿童馆</small></a>
     <nav aria-label="页面导览">
-      <a href="#gallery">看瓷器</a>
+      <a href="#gallery">逛瓷器</a>
       <a href="#origin">找线索</a>
-      <a href="#atlas">学工艺</a>
+      <a href="#atlas">学手艺</a>
     </nav>
+    <button id="album" class="toy"><svg viewBox="0 0 28 28" aria-hidden="true" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" fill="#fff9d9"><path d="M4 5q5-3 10 1 6-4 11-1v18q-6-3-11 1-5-4-10-1Z"/><path d="M14 6v18"/><path d="m9 9 1 3 2 1-2 1-1 3-1-3-2-1 2-1" fill="#fd7a3f" stroke="none"/></svg>我的印章 <span id="tally">0/5</span></button>
   </div>
 </header>
 <main id="top">
-  <div class="frame kiln-nav" role="group" aria-label="选择名窑"></div>
-  <section class="frame opening" aria-labelledby="title">
-    <div class="intro">
-      <p class="eyebrow">宋代五大名窑</p>
-      <h1 id="title" aria-live="polite">瓷器上的<span>小秘密</span></h1>
-      <p class="intro-body">看，瓷器身上有一张细细的网！在哥窑瓷器上，粗的深色纹叫「铁线」，细的金褐色纹叫「金丝」。你能分清它们吗？</p>
-      <div class="actions">
-        <a class="explore" href="#gallery">去看七件瓷器</a>
-        <button id="poster-open" type="button"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h4"/></svg><span>看完整展板</span></button>
+  <section class="storybook" aria-labelledby="title">
+    <svg aria-hidden="true" class="world" viewBox="0 0 1500 430" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="air" x2="0" y2="1"><stop stop-color="#a7e4fd"/><stop offset=".74" stop-color="#e0f9ff"/><stop offset="1" stop-color="#fff6ce"/></linearGradient>
+  <linearGradient id="hill" x2="0" y2="1"><stop stop-color="#77d8c2"/><stop offset="1" stop-color="#c9edb6"/></linearGradient>
+  <g id="fluff"><path fill="#fffef7" d="M1 49C3 34 12 29 29 30C27 10 55 -2 72 12C91 -15 139 -1 138 29Q170 21 174 49Q100 57 1 49Z"/><path d="M47 62H112M133 62H149" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/></g>
+  <g id="tree"><path d="M-3 4L0 -39" stroke="#558b6e" stroke-width="4"/><path fill="#48b8a5" d="M0 -13C-38 -13 -13 -77 2 -77C16 -77 37 -13 0 -13Z"/><path fill="#83dbaf" d="M-13 -44Q-10 -66 3 -71Q-1 -51 -13 -44"/></g>
+  <g id="bud"><path d="M0 2V18 M-6 9L0 15 6 10" stroke="#36a784" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M-3 -5C-6 -14 7 -15 5 -5C16 -8 14 5 5 3C9 13 -4 12 -3 4C-13 10 -16 -7 -3 -5" fill="currentColor"/><circle r="4" fill="#ffb132"/></g>
+ </defs>
+ <path fill="url(#air)" d="M0 0H1500V430H0Z"/>
+ <g class="clouds"><use href="#fluff" transform="translate(-42 53) scale(.96)"/><use href="#fluff" transform="translate(603 89) scale(.62)"/><use href="#fluff" transform="translate(1246 36) scale(1.07)"/><use href="#fluff" transform="translate(741 177) scale(.9)"/><use href="#fluff" transform="translate(1443 120) scale(.71)"/></g>
+ <path fill="#fff" opacity=".8" d="M0 214Q20 163 84 192Q113 184 124 214Z M1334 222Q1339 184 1372 190Q1405 124 1450 174Q1486 157 1500 177V230Z"/>
+ <path fill="#b4e6ed" d="M0 231Q42 170 105 261Q144 215 209 290Q304 333 489 309C641 299 658 160 750 236Q826 169 915 281Q1028 191 1184 241Q1270 119 1344 236Q1405 222 1500 262V421H0Z"/>
+ <path fill="#87d6d4" d="M0 177Q40 184 70 261Q115 242 175 304L367 413H0Z M501 393Q674 300 726 265Q794 218 842 296L1061 340L1140 228Q1219 152 1274 270Q1346 231 1404 162Q1453 110 1500 179V425H501Z"/>
+ <path fill="url(#hill)" d="M0 277Q54 219 117 295Q177 310 239 365Q532 402 638 315Q687 278 743 318L1324 307Q1400 206 1500 259V430H0Z"/>
+ <g fill="none" stroke="#edfdd6" stroke-width="4" stroke-linecap="round" opacity=".54"><path d="M11 279l6 -6m8 -5 4 -2M58 268l4 2m14 5 4 5m1311 -5 9 -5m10 -5 5 -1m29 -7 8 1m9 2 4 2M691 317l7 -4m12 -1 6 1"/></g>
+ <g transform="translate(1360 285) scale(.76)">
+  <path fill="#fcedc7" d="M0 20V-33H118V20ZM30 -29V-70H90V-29Z"/>
+  <path fill="#518798" d="M-15 -47Q10 -36 30 -62H91Q111 -37 130 -45Q114 -25 65 -29Q0 -24 -15 -47M9 -90Q42 -86 58 -117Q69 -92 111 -88Q102 -69 58 -70Q17 -69 9 -90"/>
+  <path stroke="#db7d54" stroke-width="7" d="M7 -35V10M109 -35V10M39 -74V-53M81 -74V-53"/><path fill="#6a807e" d="M40 10V-5Q56 -30 73 -5V10M54 -61v-9h12v9"/>
+ </g>
+ <use href="#tree" transform="translate(1322 307) scale(.72)"/><use href="#tree" transform="translate(1478 292) scale(1.34)"/><use href="#tree" transform="translate(1450 307) scale(.75)"/>
+ <use href="#tree" transform="translate(44 313) scale(1.2)"/><use href="#tree" transform="translate(85 328) scale(.79)"/><use href="#tree" transform="translate(676 345) scale(.65)"/>
+ <path fill="#a4df91" d="M0 280Q150 357 410 342Q613 358 699 326Q817 296 989 336Q1269 358 1500 258V430H0Z"/>
+ <path fill="#d6ec89" d="M0 303C73 323 240 377 400 376S723 313 858 350Q1112 402 1500 291V430H0Z"/>
+ <g color="#fffef9"><use href="#bud" x="104" y="329"/><use href="#bud" x="36" y="315"/><use href="#bud" x="646" y="347"/><use href="#bud" x="1402" y="322"/><use href="#bud" x="1467" y="299"/><use href="#bud" x="1327" y="348"/></g>
+ <g color="#ff887a"><use href="#bud" x="74" y="338"/><use href="#bud" x="694" y="324"/><use href="#bud" x="1371" y="345"/><use href="#bud" x="1440" y="318"/></g>
+ <path fill="#fffaf0" stroke="#fff" stroke-width="7" d="M-10 354C16 324 68 346 72 375Q108 348 147 377Q192 353 222 380Q275 338 340 376Q401 354 473 376Q530 333 603 373Q657 336 709 368Q764 324 828 367Q873 340 954 376Q1053 355 1128 380Q1201 343 1284 378Q1324 336 1390 371Q1428 331 1462 354Q1478 326 1510 333V449H-10Z"/>
+</svg>
+
+    <div class="frame scene">
+      <div class="invitation">
+        <h1 id="title"><span>宋</span><span>瓷</span><span>奇</span><span>遇</span><span>记</span></h1>
+        <p>跟着小瓷兔逛五大名窑，找宝贝、集印章！</p>
+        <div class="go">
+          <button class="toy seek" data-start><svg viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><circle cx="11.5" cy="11.5" r="8.6"/><path d="m18 18 7 7M8 11q.4-3 3-3"/></svg>开始寻宝</button>
+          <a href="#gallery" class="toy stroll">看看瓷器 <svg viewBox="0 0 22 22" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M11 3v15m-7-7 7 7 7-7"/></svg></a>
+        </div>
       </div>
+      <button class="guide" aria-label="和小瓷兔打招呼"><svg class="rabbit" aria-hidden="true" viewBox="0 0 600 400">
+ <defs>
+  <linearGradient id="ivory" x2=".24" y2="1"><stop stop-color="#fffef4"/><stop offset=".7" stop-color="#fffbef"/><stop offset="1" stop-color="#f5dabf"/></linearGradient>
+  <linearGradient id="mint" x2=".12" y2="1"><stop stop-color="#dffff2"/><stop offset=".38" stop-color="#a5e8d6"/><stop offset=".89" stop-color="#52c3c3"/><stop offset="1" stop-color="#2395a3"/></linearGradient>
+  <linearGradient id="glass" x2=".5" y2="1"><stop stop-color="#4bc7de"/><stop offset="1" stop-color="#d2ffff"/></linearGradient>
+  <radialGradient id="lilac" cx=".28" cy=".24" r=".9"><stop stop-color="#f7d9fb"/><stop offset=".64" stop-color="#bf99e4"/><stop offset="1" stop-color="#8873c6"/></radialGradient>
+  <path id="petal" d="M0 0Q-27 -12 0 -36Q27 -12 0 0" fill="#d1fff2" stroke="#439fa6" stroke-width="2.2"/>
+  <path id="shine" d="M0 -20Q3 -4 16 0Q3 4 0 20Q-3 4 -16 0Q-3 -4 0 -20Z" fill="#ffcf3c" stroke="#fffdf0" stroke-width="3"/>
+  <g id="cheek" fill="#ffaaa2"><ellipse rx="19" ry="10"/><path stroke="#ff7b77" stroke-width="2.5" d="M-7 -3l-2 5M0 -3l-2 5M7 -3l-2 5"/></g>
+  <g id="eye" fill="#54382e"><ellipse rx="8" ry="12"/><circle r="2.9" cx="-2" cy="-5" fill="#fff"/></g>
+ </defs>
+ <ellipse cx="299" cy="366" rx="190" ry="13" fill="#448676" opacity=".24"/>
+ <g stroke-linejoin="round" stroke-linecap="round" stroke="#64443b" stroke-width="4.2">
+  <g transform="translate(457 181) rotate(8 48 108)">
+   <path d="M23 15Q42 63 11 91C-9 116 2 150 22 161L19 170Q50 181 80 170L77 161C98 151 109 114 89 92Q59 60 79 15" fill="url(#lilac)"/>
+   <path d="M20 6Q52 0 81 6Q90 16 80 22Q49 26 20 22Q10 14 20 6Z" fill="#e0bef3"/>
+   <path d="M29 12Q51 9 72 12M28 45Q53 48 72 45M25 161Q49 165 74 161" fill="none" stroke="#9066ae"/>
+   <path d="M45 61Q41 69 31 70Q42 72 45 82Q48 72 59 70Q48 68 45 61" fill="#fff6b0" stroke="none"/>
+   <path d="M21 102q6 -10 12 0M61 102q6 -10 12 0M39 110q7 9 15 0" fill="none"/>
+   <path d="M10 111h12m48 0h12" stroke="#f5869d" stroke-width="7"/>
+   <path d="M13 125Q46 144 91 123" fill="none" stroke="#f9d8fe" stroke-width="4" stroke-dasharray="4 9"/>
+  </g>
+  <path d="M131 249Q291 213 465 245L448 277H146Z" fill="#459a9c" stroke="#38676e"/>
+  <g class="waver">
+   <path fill="url(#ivory)" d="M366 242Q395 209 414 174Q425 159 446 171C475 200 441 248 410 263Z"/>
+   <path fill="#ffafac" stroke="none" d="M421 206q-5 -10 7 -11q6 -6 12 2q8 6 0 12q-13 5 -19 -3"/>
+   <path stroke="#ffafac" stroke-width="6" d="M426 184v2m10 -3v2m9 3v2"/>
+  </g>
+  <path d="M220 264Q231 175 312 180Q396 188 399 264" fill="url(#ivory)"/>
+  <path d="M268 221Q242 205 196 225L213 236L188 245Q211 261 274 230" fill="#fc6b3c"/>
+  <path d="M238 203Q317 226 377 193Q398 201 385 221Q310 263 232 229Q217 215 238 203Z" fill="#ff8639"/>
+  <path d="M335 225q29 -5 40 -16" stroke="#ffd577" stroke-width="6" fill="none"/>
+  <g class="peek">
+   <g transform="rotate(6 307 157)">
+    <path fill="url(#ivory)" d="M235 101C198 55 217 5 242 13Q270 19 283 80Q308 75 337 81C339 36 372 -3 395 13C423 33 395 79 380 101C422 129 441 194 382 214C344 230 269 228 229 212C171 192 190 130 235 101Z"/>
+    <path d="M240 40Q231 43 252 89L268 84Q256 34 240 40M350 84Q367 34 384 36Q394 44 369 94" fill="#ffb0ad" stroke="none"/>
+    <path fill="#fff" stroke="none" d="M241 114Q267 91 305 97Q270 105 241 114"/>
+    <g class="blink"><use href="#eye" x="254" y="151"/><use href="#eye" x="349" y="151"/></g>
+    <use href="#cheek" x="231" y="178"/><use href="#cheek" x="375" y="178"/>
+    <path fill="#fb8269" d="M289 171Q302 177 315 169Q315 192 302 191Q291 191 289 171Z" stroke-width="3.4"/>
+    <path d="M281 165Q292 177 302 161Q312 177 322 165" fill="#fff9e9" stroke-width="3.7"/>
+    <path d="M296 155q6 -4 12 0q-6 10 -12 0Z" fill="#694238" stroke-width="2"/>
+    <g transform="translate(387 105) rotate(-12)">
+     <path d="M0 0Q-18 -37 14 -43Q27 -24 0 0M0 1Q16 -38 41 -24Q39 -3 0 1" fill="#68cb8d" stroke-width="3"/>
+     <path fill="#ffcb43" stroke-width="3" d="M-7 -11C-9 -29 13 -28 10 -10C29 -15 32 7 13 8C23 25 -2 31 -3 13C-21 27 -33 5 -16 0C-34 -11 -15 -27 -7 -11Z"/>
+     <circle cx="-1" r="7" fill="#ff9850" stroke-width="2.6"/>
+    </g>
+   </g>
+  </g>
+  <g class="spy">
+   <path fill="#ff7943" d="M174 187L188 175L242 240Q249 253 230 261Z"/>
+   <circle cx="144" cy="138" r="67" fill="#f5a137"/>
+   <circle cx="141" cy="134" r="66" fill="#ffdc60"/>
+   <circle cx="141" cy="134" r="53" fill="url(#glass)" stroke-width="3.5"/>
+   <path d="M97 140Q100 96 140 90" fill="none" stroke="#fff" stroke-width="6"/>
+   <path stroke="none" fill="#fff" opacity=".61" d="M106 164L167 96L177 105L115 173ZM124 179L184 114L187 120L133 181Z"/>
+   <path d="M102 90Q128 68 158 79" stroke="#fff9bd" fill="none" stroke-width="5"/>
+   <path d="M235 240C249 220 229 194 211 195Q185 193 186 218Q190 246 221 245Z" fill="url(#ivory)"/>
+  </g>
+  <path d="M234 347L229 361Q291 378 365 362L361 348" stroke="#356871" fill="#58c3bc"/>
+  <path d="M132 255Q168 359 294 357Q427 360 461 255Q287 291 132 255Z" stroke="#356871" fill="url(#mint)"/>
+  <use href="#petal" transform="translate(295 347) scale(1.5)"/>
+  <use href="#petal" transform="translate(256 344) rotate(-15) scale(1.36)"/>
+  <use href="#petal" transform="translate(335 344) rotate(15) scale(1.36)"/>
+  <use href="#petal" transform="translate(217 331) rotate(-33) scale(1.18)"/>
+  <use href="#petal" transform="translate(374 331) rotate(33) scale(1.18)"/>
+  <path d="M154 279Q303 316 440 279" stroke="#318f9a" stroke-width="4" fill="none" stroke-dasharray="2 12"/>
+  <path d="M130 243Q288 273 461 243C476 239 480 261 465 263Q297 297 127 263C111 260 112 241 130 243Z" fill="#b5f1df" stroke="#356871"/>
+  <path d="M149 255l36 5M203 263l8 1" stroke="white" stroke-width="6"/>
+  <path fill="url(#ivory)" d="M337 251C339 220 388 215 393 246C398 282 335 285 337 251Z"/>
+  <path stroke="#ddad8d" stroke-width="3" d="M354 263l1 5M365 264v6"/>
+  <g transform="translate(32 237) rotate(-10 60 60)">
+   <path fill="#ffab32" d="M36 95L29 107L45 108M76 98L83 109L67 109"/>
+   <path fill="#ffda54" d="M15 65Q11 38 40 25Q23 12 35 6Q47 2 51 20Q57 -2 68 8Q76 14 62 23Q97 24 106 68Q112 104 60 103Q18 105 5 90Q-9 64 15 65Z"/>
+   <path d="M45 67Q6 37 5 60Q-2 87 40 83" fill="#ffb636" stroke-width="3"/>
+   <circle cx="63" cy="51" r="4"/><path d="M90 50l13 -5M89 54l12 4" stroke-width="3.3"/>
+   <path d="M70 60Q84 55 94 63L81 72Z" stroke-width="3" fill="#ff7b40"/>
+   <path stroke="#ff9875" stroke-width="7" d="M50 66h10"/>
+  </g>
+  <g class="twinkle"><use href="#shine" x="72" y="51"/><use href="#shine" transform="translate(472 124) scale(1.2)"/><use href="#shine" transform="translate(152 136) scale(.8)"/><use href="#shine" transform="translate(29 217) scale(.73)"/></g>
+  <g stroke="#fc9253" fill="none" stroke-width="6"><path d="M449 147l8 -12M463 158l15 -4M37 126l-16 -8M44 107l-12 -14"/></g>
+ </g>
+</svg>
+<span class="speech" role="status" hidden></span></button>
     </div>
-    <figure class="lens-art" aria-label="放大观察哥窑纹理，深色粗纹是铁线，金褐色细纹是金丝。">
-      <div class="lens-handle"></div><canvas id="lens-texture" width="480" height="480" aria-hidden="true"></canvas>
-      <span class="lens-key iron"><i></i>铁线</span><span class="lens-key silk"><i></i>金丝</span>
-    </figure>
   </section>
-
-
   <section id="gallery" class="gallery" aria-labelledby="gallery-title">
+    <div class="frame kiln-nav" role="group" aria-label="选择名窑"></div>
     <div class="frame section-top">
-      <h2 id="gallery-title">点一点，看瓷器</h2>
-      <button id="motion" class="motion" type="button" aria-pressed="false" hidden>
-        <span class="motion-icon" aria-hidden="true"></span><span class="motion-label">暂停粒子</span>
-      </button>
+      <h2 id="gallery-title" aria-live="polite">哥窑的金丝铁线</h2>
+      <span class="touch">点一点瓷器，看实物照片</span>
+      <div class="tools"><button id="poster-open" type="button"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h4"/></svg><span>看完整展板</span></button><button id="motion" class="motion" type="button" aria-pressed="false" hidden>
+        <span class="motion-icon" aria-hidden="true"></span><span class="motion-label">暂停粒子</span></button></div>
     </div>
-    <p class="frame gallery-hint">左右滑动浏览，点开看实物照片</p>
+    <p class="frame gallery-hint">左右滑动，点一点瓷器看实物照片</p>
     <div class="gallery-scroll" tabindex="0" aria-label="七件典型器物，可横向浏览">
       <div class="gallery-track">
         <canvas id="particles" aria-hidden="true"></canvas>
@@ -61,6 +172,14 @@
     </div>
   </section>
 
+  <section class="frame detective">
+    <figure class="lens-art" aria-label="放大观察哥窑纹理，深色粗纹是铁线，金褐色细纹是金丝。">
+      <div class="lens-handle"></div><canvas id="lens-texture" width="480" height="480" aria-hidden="true"></canvas>
+      <span class="lens-key iron"><i></i>铁线</span><span class="lens-key silk"><i></i>金丝</span>
+    </figure>
+    <div><h2>小瓷兔的放大镜</h2><p class="intro-body"></p>
+    <button class="toy seek" data-start id="find">找一找</button></div>
+  </section>
   <section id="origin" class="frame overview" aria-label="寻找哥窑的线索">
     <article class="overview-panel location">
       <h2>它们在哪里烧成？</h2>
@@ -122,6 +241,10 @@
   <span>粒子器物用了想象中的糖果色。「釉是什么颜色？」里可以对照传统釉色。</span>
   <span class="sources">资料参考 · 故宫博物院 <a href="https://www.dpm.org.cn/show/246117.html" target="_blank" rel="noopener">金丝铁线</a> <a href="https://www.dpm.org.cn/lemmas/242620.html" target="_blank" rel="noopener">宋代官窑</a></span>
 </footer>
+<dialog id="adventure" aria-labelledby="mission">
+  <button type="button" class="close-dialog" aria-label="关闭寻宝游戏">×</button>
+  <div id="play-area"></div>
+</dialog>
 <dialog id="artifact" aria-labelledby="artifact-title">
   <div class="dialog-card">
     <button class="close-dialog" type="button" aria-label="关闭器物详情">×</button>

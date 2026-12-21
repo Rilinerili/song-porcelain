@@ -241,7 +241,7 @@ function showLens(id) {
 function makePotArt(pot) {
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = 480;
-  const ctx = canvas.getContext("2d");
+  const ctx = canvas.getContext("2d", {willReadFrequently:true});
   ctx.scale(2, 2);
   const form = new Path2D(pot.body);
   const [light, middle, dark] = pot.colors;
@@ -351,7 +351,7 @@ function makeVesselCloud(pot) {
   }
   const shade = document.createElement("canvas");
   shade.width = shade.height = width;
-  const ctx = shade.getContext("2d");
+  const ctx = shade.getContext("2d", {willReadFrequently:true});
   ctx.filter = "blur(5px)";
   ctx.drawImage(art, 0, 0);
   ctx.filter = "none";
@@ -422,7 +422,7 @@ function paintPot(canvas, key, animate = false) {
   const pot = pots[key];
   if (!vesselClouds.has(key)) vesselClouds.set(key, makeVesselCloud(pot));
   canvas.width = canvas.height = 480;
-  const portrait = {canvas, ctx: canvas.getContext("2d"), ...vesselClouds.get(key), seed: pot.seed};
+  const portrait = {canvas, ctx: canvas.getContext("2d", {willReadFrequently:true}), ...vesselClouds.get(key), seed: pot.seed};
   if (animate) animatedVessels.set(canvas, portrait);
   drawVessel(portrait, 0);
 }
@@ -646,7 +646,7 @@ function renderAtlas(k) {
   for(let i=0;i<5;i++){
     const c=document.createElement("canvas");
     c.width=80;c.height=192;
-    const ctx=c.getContext("2d");
+    const ctx=c.getContext("2d", {willReadFrequently:true});
     ctx.translate(-i*34,-22);
     drawPattern(ctx,selected,231+i*43);
     textures.append(c);
@@ -661,11 +661,9 @@ function selectKiln(id) {
   for(const [key,value] of Object.entries({accent,bright,pale})) document.documentElement.style.setProperty("--"+key,value);
   for(const button of nav.children) button.setAttribute("aria-pressed",String(button.dataset.id===id));
   document.title="宋瓷雅韵 · "+k.name+"儿童馆";
-  $(".intro .eyebrow").textContent="宋代五大名窑   /   0"+(Object.keys(kilns).indexOf(id)+1);
-  $("#title").innerHTML=k.name+"的<span>"+k.title+"</span>";
   $(".intro-body").textContent=k.intro;
   $("#poster-open span").textContent="看"+k.name+"展板";
-  $("#gallery-title").textContent="点一点，看"+k.name;
+  $("#gallery-title").textContent=k.name+"的"+k.title;
   $(".gallery-scroll").scrollLeft=0;
   animatedVessels.clear();
   $("#objects").replaceChildren();
@@ -935,7 +933,7 @@ function createPointRenderer(gl) {
 }
 
 function createDustRenderer(canvas) {
-  const ctx = canvas.getContext("2d");
+  const ctx = canvas.getContext("2d", {willReadFrequently:true});
   const random = randomSource(260117);
   const tau = Math.PI * 2;
   const groups = [0,1,2,1].map(index => ({
@@ -1031,7 +1029,7 @@ function startParticleField() {
   }
 
   function sync() {
-    if (!paused && visible && !dialog.open && !poster.open && !document.hidden) {
+    if (!paused && visible && !dialog.open && !poster.open && !$("#adventure").open && !document.hidden) {
       if (frame === null) frame = requestAnimationFrame(tick);
     } else {
       if (frame !== null) cancelAnimationFrame(frame);
@@ -1066,6 +1064,7 @@ function startParticleField() {
   motion.addEventListener("click", () => setPaused(!paused));
   dialog.addEventListener("toggle", sync);
   poster.addEventListener("toggle", sync);
+  $("#adventure").addEventListener("toggle", sync);
   reducedMotion.addEventListener("change", event => setPaused(event.matches));
   document.addEventListener("visibilitychange", sync);
   track.addEventListener("pointermove", event => {
